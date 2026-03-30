@@ -1,11 +1,11 @@
 {
-  "name": "SafeGuard SOS",
-  "short_name": "SafeGuard",
-  "description": "Emergency SOS app with fake siren, mic recording, family alerts, and vehicle booking.",
+  "name": "Emergency Sathi",
+  "short_name": "EmSathi",
+  "description": "Emergency Sathi — your personal safety guardian with SOS alerts, fake siren, mic recording, and emergency ride booking.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
+  "background_color": "#070b12",
   "theme_color": "#dc2626",
   "icons": [
     {

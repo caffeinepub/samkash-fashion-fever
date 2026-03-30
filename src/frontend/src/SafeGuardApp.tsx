@@ -396,7 +396,7 @@ function LandingPage({ onOpenApp }: { onOpenApp: () => void }) {
         <div className="flex items-center gap-2">
           <Shield className="text-sg-blue" size={28} />
           <span className="text-sg-white font-bold text-xl tracking-tight">
-            SafeGuard SOS
+            Emergency Sathi
           </span>
         </div>
         <Button
@@ -437,7 +437,7 @@ function LandingPage({ onOpenApp }: { onOpenApp: () => void }) {
               className="bg-sg-red hover:bg-sg-red/90 text-white rounded-full px-8 py-4 text-lg font-bold sg-red-glow"
               data-ocid="hero.open_app_button"
             >
-              Launch SafeGuard
+              Launch Emergency Sathi
             </Button>
             <Button
               variant="outline"
@@ -570,7 +570,7 @@ function LandingPage({ onOpenApp }: { onOpenApp: () => void }) {
       {/* Footer */}
       <footer className="px-6 py-8 border-t border-sg-border text-center">
         <p className="text-sg-muted text-sm">
-          © {new Date().getFullYear()} SafeGuard SOS. Built with love using{" "}
+          © {new Date().getFullYear()} Emergency Sathi. Built with love using{" "}
           <a
             href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(typeof window !== "undefined" ? window.location.hostname : "")}`}
             target="_blank"
@@ -1491,7 +1491,7 @@ function ContactsTab({
 
   const sendImSafe = () => {
     const msg = encodeURIComponent(
-      "✅ I have reached safely! No need to worry. — SafeGuard SOS",
+      "✅ I have reached safely! No need to worry. — Emergency Sathi",
     );
     const first = contacts[0];
     const phone = first ? first.phone.replace(/[^0-9+]/g, "") : "";
@@ -2443,7 +2443,7 @@ function AppScreen({ onBack }: { onBack: () => void }) {
         </button>
         <div className="flex items-center gap-2">
           <Shield size={20} className="text-sg-blue" />
-          <span className="text-sg-white font-bold">SafeGuard SOS</span>
+          <span className="text-sg-white font-bold">Emergency Sathi</span>
         </div>
         <div className="flex items-center gap-1">
           <span className="w-2 h-2 rounded-full bg-green-400" />

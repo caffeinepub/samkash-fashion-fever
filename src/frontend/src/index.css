@@ -1,5 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
 
+/* Bricolage Grotesque — display font for SafeGuard hero & section headings */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -85,6 +94,9 @@
   .font-body {
     font-family: "Plus Jakarta Sans", sans-serif;
   }
+  .font-bricolage {
+    font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  }
   .text-navy {
     color: oklch(var(--navy));
   }
@@ -134,6 +146,37 @@
 .sg-card {
   background: var(--sg-card);
   border: 1px solid var(--sg-border);
+}
+
+/* Gradient-border card — thin blue-to-red gradient border via pseudo-element */
+.sg-gradient-card {
+  position: relative;
+  background: var(--sg-card);
+}
+
+.sg-gradient-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--sg-blue) 0%, var(--sg-red) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.3;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sg-gradient-card:hover::before {
+  opacity: 0.65;
+}
+
+.sg-gradient-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .sg-glass {

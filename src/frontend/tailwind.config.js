@@ -17,6 +17,7 @@ export default {
     extend: {
       fontFamily: {
         display: ["Playfair Display", "serif"],
+        bricolage: ["Bricolage Grotesque", "Plus Jakarta Sans", "sans-serif"],
         body: ["Plus Jakarta Sans", "sans-serif"],
         sans: ["Plus Jakarta Sans", "sans-serif"],
       },
