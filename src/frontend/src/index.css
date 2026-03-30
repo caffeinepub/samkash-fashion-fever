@@ -1,0 +1,193 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* Warm cream #F4EFE5 → oklch(0.948 0.013 80) */
+    --background: 0.948 0.013 80;
+    /* Near-black #1C1C1C → oklch(0.18 0 0) */
+    --foreground: 0.18 0 0;
+
+    --card: 0.968 0.008 80;
+    --card-foreground: 0.18 0 0;
+    --popover: 0.968 0.008 80;
+    --popover-foreground: 0.18 0 0;
+
+    /* Dusty rose #B07A74 → oklch(0.593 0.08 20) */
+    --primary: 0.593 0.08 20;
+    --primary-foreground: 0.985 0 0;
+
+    /* Muted cream secondary */
+    --secondary: 0.91 0.018 80;
+    --secondary-foreground: 0.18 0 0;
+
+    --muted: 0.91 0.018 80;
+    /* Muted gray #6B6B6B → oklch(0.486 0 0) */
+    --muted-foreground: 0.486 0 0;
+
+    --accent: 0.91 0.018 80;
+    --accent-foreground: 0.18 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.87 0.018 80;
+    --input: 0.87 0.018 80;
+    --ring: 0.593 0.08 20;
+
+    /* Deep navy #12233A → oklch(0.19 0.06 240) */
+    --navy: 0.19 0.06 240;
+    --navy-foreground: 0.985 0 0;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.948 0.013 80;
+    --sidebar-foreground: 0.18 0 0;
+    --sidebar-primary: 0.593 0.08 20;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.91 0.018 80;
+    --sidebar-accent-foreground: 0.18 0 0;
+    --sidebar-border: 0.87 0.018 80;
+    --sidebar-ring: 0.593 0.08 20;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: "Playfair Display", serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Playfair Display", serif;
+  }
+  .font-body {
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .text-navy {
+    color: oklch(var(--navy));
+  }
+  .bg-navy {
+    background-color: oklch(var(--navy));
+  }
+  .bg-dusty-rose {
+    background-color: oklch(var(--primary));
+  }
+  .text-dusty-rose {
+    color: oklch(var(--primary));
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   SafeGuard SOS — scoped dark theme
+   #070B12 → oklch(0.09 0.02 255)   bg
+   #111A27 → oklch(0.16 0.04 255)   card
+   #1F2B3D → oklch(0.23 0.05 255)   border
+   #2D7DFF → oklch(0.57 0.20 265)   blue accent
+   #FF3B3B → oklch(0.55 0.22 27)    red SOS
+   #F4F7FF → oklch(0.97 0.01 265)   near-white
+   #A3AFC2 → oklch(0.71 0.04 255)   cool gray
+─────────────────────────────────────────────────────────────────────────── */
+.sg-app {
+  background: linear-gradient(160deg, #070b12 0%, #0b1220 50%, #0e1a2b 100%);
+  min-height: 100vh;
+  color: #f4f7ff;
+
+  --sg-bg: #070b12;
+  --sg-card: #111a27;
+  --sg-border: #1f2b3d;
+  --sg-blue: #2d7dff;
+  --sg-red: #ff3b3b;
+  --sg-white: #f4f7ff;
+  --sg-muted: #a3afc2;
+}
+
+.sg-app h1,
+.sg-app h2,
+.sg-app h3,
+.sg-app h4,
+.sg-app h5 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.sg-card {
+  background: var(--sg-card);
+  border: 1px solid var(--sg-border);
+}
+
+.sg-glass {
+  background: rgba(17, 26, 39, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-red-glow {
+  box-shadow: 0 0 30px 8px rgba(255, 59, 59, 0.35);
+}
+
+.sg-blue-glow {
+  box-shadow: 0 0 30px 8px rgba(45, 125, 255, 0.35);
+}
+
+.sg-app .text-sg-white {
+  color: #f4f7ff;
+}
+.sg-app .text-sg-muted {
+  color: #a3afc2;
+}
+.sg-app .text-sg-blue {
+  color: #2d7dff;
+}
+.sg-app .text-sg-red {
+  color: #ff3b3b;
+}
+.sg-app .bg-sg-bg {
+  background-color: #070b12;
+}
+.sg-app .bg-sg-card {
+  background-color: #111a27;
+}
+.sg-app .bg-sg-blue {
+  background-color: #2d7dff;
+}
+.sg-app .bg-sg-red {
+  background-color: #ff3b3b;
+}
+.sg-app .border-sg-border {
+  border-color: #1f2b3d;
+}
+.sg-app .border-sg-blue {
+  border-color: #2d7dff;
+}
+
+/* Override input background inside sg-app */
+.sg-app input {
+  background-color: #070b12 !important;
+  color: #f4f7ff !important;
+  border-color: #1f2b3d !important;
+}
+.sg-app input::placeholder {
+  color: #a3afc2 !important;
+}
